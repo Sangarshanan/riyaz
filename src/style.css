@@ -1,0 +1,48 @@
+:root {
+  --ink: #1d1d1b;
+  --paper: #faf9f6;
+  --line: #cfcec9;
+  --hover: #eeede9;
+  --gray: #6f6e68;
+  --serif: 'EB Garamond Variable', Georgia, serif;
+  font: 16px 'DM Sans Variable', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+#app { min-height: 100svh; display: flex; flex-direction: column }
+button { color: inherit; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; transition: background .16s, color .16s }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+button:focus-visible { outline-color: var(--ink) }
+svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.row { display: flex; align-items: center; justify-content: space-between }
+.round { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; width: 38px; height: 38px }
+.round:hover { background: var(--hover) }
+header { width: min(88%, 1260px); height: 100px; margin: 0 auto; border-bottom: 1px solid var(--line) }
+.brand { display: flex; align-items: center; gap: 11px; font: 500 39px/1 var(--serif); letter-spacing: -.05em }
+.brand img { width: 40px }
+main { width: min(86%, 1100px); margin: auto; padding: 38px 0 52px; display: grid; gap: clamp(24px, 4.5vh, 52px) }
+.players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5% }
+.players section { display: grid; gap: 20px; min-width: 0 }
+.players h1, .players h2 { font: 500 44px/1 var(--serif); letter-spacing: -.045em; margin: 0 }
+fieldset { min-width: 0; border: 0; margin: 0; padding: 0 }
+legend, label { font-size: 15px; font-weight: 550; line-height: 20px }
+legend { padding: 0; margin-bottom: 8px }
+button[aria-pressed], select { color: inherit; background: none; font: 500 16px 'DM Sans Variable', sans-serif; border: 1px solid var(--line); border-radius: 9px; height: 44px }
+button[aria-pressed]:enabled:hover, select:hover { border-color: var(--ink) }
+button:disabled { opacity: .4; cursor: not-allowed }
+button[aria-pressed=true] { color: white; background: var(--ink); border-color: var(--ink) }
+@media (max-width: 980px) {
+  main { width: 92% }
+  .players { gap: 3% }
+}
+@media (max-width: 760px) {
+  header { width: 92%; height: 64px }
+  .brand { font-size: 31px; gap: 7px }
+  .brand img { width: 32px }
+  main { width: min(92%, 510px); gap: 24px; padding: 20px 0 28px }
+  .players { grid-template-columns: 100%; gap: 28px }
+  .players section { gap: 12px }
+  .players h1, .players h2 { font-size: 34px }
+}
