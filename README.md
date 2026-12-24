@@ -1,3 +1,5 @@
 # Riyaz
 
-Practice with tanpura and tabla in your browser. Choose a scale, taal and tempo, then play either instrument or both together using YouTube.
+https://riyaz-nu.vercel.app/
+
+Practice with tanpura and tabla in your browser. Made for my Pratice but now OSS <3
