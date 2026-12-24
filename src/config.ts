@@ -12,10 +12,19 @@ export const tanpuraVideos: Record<Tuning, Partial<Record<string, string>>> = {
   },
   Ma: {
     C: 'feej7rxg0_4', 'C♯': 'v8kVTy7nZT4', D: 'WF1S4ITahG0', 'D♯': 'ER5WG-OT3K0', E: 'Lx1QWZETuXI',
+    F: '7vxe5_Nmge8', 'F♯': 'wCdxBElxlCE', G: '8ny6kbYI5ok', 'G♯': 'vAb1G7kcP1A',
+    A: 'cnu_3gEIFIc', 'A♯': '5ACPB8WyO7k', B: '-8iVXsvdFD4',
   },
 }
+export const tanpuraChannels = {
+  delhitegurdeep: { artist: 'Delhite Gurdeep', channel: 'https://www.youtube.com/@delhitegurdeep' },
+  deepikabhidebhagwat: { artist: 'Deepika Bhide Bhagwat', channel: 'https://www.youtube.com/@deepikabhidebhagwat_official' },
+} as const
+const deepikaMaIds = new Set(['7vxe5_Nmge8', 'wCdxBElxlCE', '8ny6kbYI5ok', 'vAb1G7kcP1A', 'cnu_3gEIFIc', '5ACPB8WyO7k', '-8iVXsvdFD4'])
+export const getTanpuraSource = (id?: string) =>
+  tanpuraChannels[id && deepikaMaIds.has(id) ? 'deepikabhidebhagwat' : 'delhitegurdeep']
 export const repositoryUrl = 'https://github.com/Sangarshanan/riyaz'
 export const credits = {
-  Tanpura: { artist: 'Delhite Gurdeep', channel: 'https://www.youtube.com/@delhitegurdeep' },
+  Tanpura: tanpuraChannels.delhitegurdeep,
   Tabla: { artist: 'TABLA LOOP STUDIO', channel: 'https://www.youtube.com/@TABLALOOPSTUDIO/videos' },
 }

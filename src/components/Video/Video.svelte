@@ -2,10 +2,10 @@
   import { credits } from '../../config'
   import { connectPlayer } from '../Transport/sound.svelte'
   import Volume from '../Volume/Volume.svelte'
-  let { instrument, id, label }: {
-    instrument: keyof typeof credits, id: string | undefined, label: string
+  let { instrument, id, label, source = credits[instrument] }: {
+    instrument: keyof typeof credits, id: string | undefined, label: string,
+    source?: { artist: string, channel: string }
   } = $props()
-  const source = $derived(credits[instrument])
 </script>
 
 <figure>

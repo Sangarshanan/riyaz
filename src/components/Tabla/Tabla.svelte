@@ -1,6 +1,6 @@
 <script lang="ts">
   import { defaults, pitches, tempoBandSize } from '../../config'
-  import { tablaVideos } from '../../tabla'
+  import { getTablaSource, tablaVideos } from '../../tabla'
   import Video from '../Video/Video.svelte'
   import Transport from '../Transport/Transport.svelte'
 
@@ -40,7 +40,8 @@
       </select>
     </label>
   </div>
-  <Video instrument="Tabla" id={taals[taal][bpm]} label="{pitch} · {taal} · {bpm} BPM" />
+  <Video instrument="Tabla" id={taals[taal][bpm]} label="{pitch} · {taal} · {bpm} BPM"
+    source={getTablaSource(taals[taal][bpm])} />
 </section>
 
 <style>
